@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Load Calculator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="page-shell">
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Electrical Load Calculation Tool</p>
+            <h1>Workshop Load Calculator</h1>
+        </div>
+    </header>
+
+    <main class="stack-layout">
+        <section class="card form-card">
+            <div class="card-header">
+                <h2>Workshop Parameters</h2>
+                <p>Enter summary workshop values and add electrical equipment items below.</p>
+            </div>
+
+            <div class="top-form-grid">
+                <div class="field">
+                    <label for="number">Total number of electrical receivers, n</label>
+                    <input id="number" type="number" step="1">
+                </div>
+
+                <div class="field">
+                    <label for="nominal_capacity">Total nominal capacity, n·Pn, kW</label>
+                    <input id="nominal_capacity" type="number" step="0.01">
+                </div>
+
+                <div class="field">
+                    <label for="average_active_load">Average active load, n·Pn·Kv, kW</label>
+                    <input id="average_active_load" type="number" step="0.01">
+                </div>
+
+                <div class="field">
+                    <label for="average_reactive_load">Average reactive load, n·Pn·Kv·tgφ, kvar</label>
+                    <input id="average_reactive_load" type="number" step="0.01">
+                </div>
+
+                <div class="field">
+                    <label for="total_squared_power">Total squared power, n·Pn², kW²</label>
+                    <input id="total_squared_power" type="number" step="0.01">
+                </div>
+
+                <div class="field">
+                    <label for="load_voltage">Load voltage, Un, kV</label>
+                    <input id="load_voltage" type="number" step="0.01">
+                </div>
+            </div>
+
+            <div class="section-divider">
+                <h3>Electrical Receivers</h3>
+                <p>Add one or more equipment items for calculation.</p>
+            </div>
+
+            <div id="inputs" class="equipment-list"></div>
+
+            <div class="button-row">
+                <button id="add" class="secondary-btn" type="button">Add equipment</button>
+                <button id="calculate" type="button">Calculate</button>
+            </div>
+        </section>
+
+        <section class="card result-card">
+            <div class="card-header">
+                <h2>Results</h2>
+                <p>Calculated values for the group and the workshop as a whole.</p>
+            </div>
+
+            <div id="results" class="empty-state">
+                <p>Add equipment items, enter the input data, and press <strong>Calculate</strong>.</p>
+            </div>
+        </section>
+    </main>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
